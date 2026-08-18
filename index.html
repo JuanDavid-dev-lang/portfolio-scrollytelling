@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan David — Frontend Developer</title>
+  <meta name="description" content="Portafolio de Juan David, Frontend Developer. Scrollytelling minimalista con animaciones dirigidas por scroll." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll (fija arriba) -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Numeración grande de fondo, cambia según sección activa -->
+  <div class="section-number" id="sectionNumber" aria-hidden="true">01</div>
+
+  <!-- Navegación fija -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav__logo">JD.</a>
+    <ul class="nav__links">
+      <li><a href="#home" data-nav-link>Home</a></li>
+      <li><a href="#about" data-nav-link>About</a></li>
+      <li><a href="#projects" data-nav-link>Projects</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section class="section section--home" id="home" data-section data-index="0">
+      <div class="parallax-layer parallax-layer--back" data-speed="0.2" aria-hidden="true"></div>
+      <div class="home__content" data-reveal>
+        <p class="eyebrow">Hola, mi nombre es</p>
+        <h1 class="home__title">
+          <span class="home__title-line" data-speed="0.35">Juan David</span>
+        </h1>
+        <h2 class="home__subtitle" data-speed="0.15">Frontend Developer</h2>
+        <p class="home__desc">
+          Construyo interfaces rápidas, accesibles y con animaciones que responden
+          al scroll. Este portafolio es un ejemplo en vivo de ese trabajo.
+        </p>
+        <a href="#about" class="btn" data-nav-link>Ver más ↓</a>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+        Scroll
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section--about" id="about" data-section data-index="1">
+      <div class="section__inner">
+        <span class="section__tag">Sobre mí</span>
+        <h2 class="section__title">About</h2>
+        <p class="reveal-text" data-reveal-text>
+          Soy desarrollador frontend enfocado en experiencias web interactivas.
+          Me apasiona traducir diseño en código limpio, cuidar el detalle en
+          cada transición y construir interfaces que se sientan vivas sin
+          sacrificar rendimiento. Trabajo principalmente con HTML, CSS y
+          JavaScript vanilla, y disfruto explorar técnicas de animación
+          dirigidas por scroll como las que ves en esta misma página.
+        </p>
+        <div class="about__stats" data-reveal>
+          <div class="stat">
+            <span class="stat__num">3+</span>
+            <span class="stat__label">Años de experiencia</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">20+</span>
+            <span class="stat__label">Proyectos entregados</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">0</span>
+            <span class="stat__label">Frameworks usados aquí</span>
+          </div>
+        </div>
+      </div>
+      <div class="parallax-layer parallax-layer--shape" data-speed="0.4" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section--projects" id="projects" data-section data-index="2">
+      <div class="section__inner">
+        <span class="section__tag">Trabajo</span>
+        <h2 class="section__title">Projects</h2>
+      </div>
+      <!-- Las tarjetas de proyecto se inyectan dinámicamente desde script.js -->
+      <div class="projects__list" id="projectsList"></div>
+    </section>
+
+    <!-- ============ FOOTER / CONTACT ============ -->
+    <footer class="footer" id="contact">
+      <p class="footer__title">¿Hablamos?</p>
+      <a href="mailto:hola@juandavid.dev" class="footer__email">hola@juandavid.dev</a>
+      <div class="footer__socials">
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">Twitter</a>
+      </div>
+      <p class="footer__note">Hecho con HTML, CSS y JS vanilla · sin frameworks.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

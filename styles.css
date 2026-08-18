@@ -1,0 +1,519 @@
+/* =========================================================
+   Portfolio scrollytelling — mobile-first
+   ========================================================= */
+
+:root {
+  --bg: #0a0a0c;
+  --bg-alt: #101014;
+  --fg: #f4f4f2;
+  --fg-dim: #9a9aa2;
+  --accent: #d4ff3f; /* verde lima vibrante */
+  --accent-soft: rgba(212, 255, 63, 0.15);
+  --border: rgba(244, 244, 242, 0.1);
+  --font-display: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --section-pad-y: 5rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Progress bar ---------- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%; /* actualizado por JS según % de scroll */
+  background: var(--accent);
+  z-index: 1000;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+
+/* ---------- Background section number ---------- */
+.section-number {
+  position: fixed;
+  bottom: 2vh;
+  right: 3vw;
+  font-size: clamp(4rem, 20vw, 12rem);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  user-select: none;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  z-index: 900;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.85), transparent);
+  backdrop-filter: blur(4px);
+}
+
+.nav__logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.nav__links {
+  display: flex;
+  gap: 1.1rem;
+  font-size: 0.85rem;
+}
+
+.nav__links a {
+  color: var(--fg-dim);
+  transition: color 0.2s ease;
+}
+
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--fg);
+}
+
+/* ---------- Sections (shared) ---------- */
+.section {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(var(--section-pad-y) + 3rem) 1.25rem var(--section-pad-y);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.section__inner {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+}
+
+.section__tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+}
+
+/* Elementos que aparecen/se transforman al entrar en viewport
+   (estado inicial oculto; JS agrega .is-visible via IntersectionObserver) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- HOME ---------- */
+.section--home {
+  align-items: flex-start;
+  background: radial-gradient(ellipse at 20% 20%, rgba(212, 255, 63, 0.08), transparent 60%);
+}
+
+.home__content {
+  max-width: 700px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.home__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 14vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.home__title-line {
+  display: inline-block;
+  will-change: transform;
+}
+
+.home__subtitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 5vw, 2.25rem);
+  color: var(--fg-dim);
+  margin-bottom: 1.5rem;
+  will-change: transform;
+}
+
+.home__desc {
+  color: var(--fg-dim);
+  max-width: 480px;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 100px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #0a0a0c;
+  transform: translateY(-2px);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.scroll-cue span {
+  width: 1px;
+  height: 28px;
+  background: var(--fg-dim);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue span::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  animation: scrollCue 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollCue {
+  0% { top: -100%; }
+  50% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* Parallax decorative layers, movidas por JS via transform */
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.parallax-layer--back {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(212, 255, 63, 0.12), transparent 45%);
+}
+
+.parallax-layer--shape {
+  background:
+    radial-gradient(circle at 10% 80%, rgba(212, 255, 63, 0.1), transparent 40%);
+}
+
+/* ---------- ABOUT ---------- */
+.section--about {
+  background: var(--bg-alt);
+}
+
+.reveal-text {
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  line-height: 1.6;
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+/* Cada palabra se envuelve en un span; JS activa is-visible progresivamente */
+.reveal-text .word {
+  opacity: 0.15;
+  transition: opacity 0.4s ease;
+}
+
+.reveal-text .word.is-visible {
+  opacity: 1;
+  color: var(--fg);
+}
+
+.about__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat__num {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat__label {
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- PROJECTS ---------- */
+.section--projects {
+  padding-bottom: 2rem;
+}
+
+.projects__list {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 900px;
+}
+
+.project-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  background: rgba(244, 244, 242, 0.02);
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.project-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+}
+
+.project-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-card__index {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  margin-bottom: 0.6rem;
+}
+
+.project-card__desc {
+  color: var(--fg-dim);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  max-width: 620px;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-card__tags span {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 100px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1.25rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  z-index: 2;
+  position: relative;
+}
+
+.footer__title {
+  color: var(--fg-dim);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer__email {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 8vw, 3rem);
+  color: var(--fg);
+  margin-bottom: 2rem;
+  transition: color 0.25s ease;
+}
+
+.footer__email:hover {
+  color: var(--accent);
+}
+
+.footer__socials {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--fg-dim);
+}
+
+.footer__socials a:hover {
+  color: var(--accent);
+}
+
+.footer__note {
+  color: var(--fg-dim);
+  font-size: 0.75rem;
+}
+
+/* =========================================================
+   Tablet / Desktop — parallax completo se habilita solo aquí
+   (en mobile se simplifica para no afectar performance)
+   ========================================================= */
+@media (min-width: 768px) {
+  :root {
+    --section-pad-y: 8rem;
+  }
+
+  .nav {
+    padding: 1.5rem 3rem;
+  }
+
+  .nav__links {
+    gap: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .about__stats {
+    gap: 3.5rem;
+  }
+
+  .project-card {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .section__inner,
+  .home__content,
+  .projects__list {
+    max-width: 1000px;
+  }
+}
+
+/* Respeta preferencia de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .project-card,
+  .reveal-text .word {
+    transition: none !important;
+  }
+
+  .parallax-layer,
+  .home__title-line,
+  .home__subtitle {
+    transform: none !important;
+  }
+}
